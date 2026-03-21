@@ -6,5 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pemeliharaan extends Model
 {
-    //
+    protected $fillable = [
+        'id_aset',
+        'tanggal_pemeliharaan',
+        'deskripsi',
+        'biaya',
+    ];
+
+    public function aset()
+    {
+        return $this->belongsTo(Aset::class, 'id_aset');
+    }
 }

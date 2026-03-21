@@ -29,4 +29,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function aset(){
+        return $this->hasMany(Aset::class, 'id_user');
+    }
 }

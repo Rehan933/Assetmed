@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('permintaan_perbaikans', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('id_user')->constrained('users')->onDelete('cascade');
             $table->foreignId('id_aset')->constrained('asets')->onDelete('cascade');
             $table->date('tanggal_perbaikan');
-            $table->string('status_perbaikan');
-            $table->text('keterangan')->nullable();
+            $table->enum('status_perbaikan', ['pending', 'proses', 'selesai'])->default('pending');
+            $table->string('deskripsi')->nullable();
             $table->timestamps();
         });
     }

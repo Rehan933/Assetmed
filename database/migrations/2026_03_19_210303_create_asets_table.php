@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('id_lokasi')->constrained('lokasis')->onDelete('cascade');
             $table->foreignId('id_penanggung_jawab')->constrained('penanggung_jawabs')->onDelete('cascade');
             $table->string('nama_aset');
-            $table->string('status');
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->string('nilai_aset');
             $table->timestamps();
         });

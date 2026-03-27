@@ -8,18 +8,15 @@ class Aset extends Model
 {
 
     protected $fillable = [
-        'nama_aset',
         'id_kategori',
         'id_lokasi',
-        'id_user',
+        'id_penanggung_jawab',
+        'nama_aset',
         'status',
         'nilai_aset',
     ];
 
-    public function user()
-    {
-        return $this->belongsTo(User::class, 'id_user');
-    }
+
 
     public function kategori()
     {

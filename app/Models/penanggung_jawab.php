@@ -9,7 +9,7 @@ class penanggung_jawab extends Model
     protected $fillable = [
         'id_user',
         'nama_penanggung_jawab',
-        'jabatan',
+        'nomor_telepon',
     ];
 
     public function user()

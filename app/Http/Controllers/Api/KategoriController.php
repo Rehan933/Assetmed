@@ -20,14 +20,18 @@ class KategoriController extends Controller
         {
             $validator = Validator::make($request->all(), [
                 'nama_kategori' => 'required|string|max:255',
+                'kode_kategori' => 'required|string|max:50',
+                'deskripsi' => 'required|string',
             ]);
 
             if ($validator->fails()) {
-                return response()->json(['error' => $validator->errors()], 422);
+                return new ApiResource(null, false, 'Validation failed', 422);
             }
 
             $kategori = Kategori::create([
                 'nama_kategori' => $request->nama_kategori,
+                'kode_kategori' => $request->kode_kategori,
+                'deskripsi' => $request->deskripsi,
             ]);
             return new ApiResource($kategori, true, 'Kategori berhasil dibuat');
         }
@@ -43,18 +47,24 @@ class KategoriController extends Controller
             $kategori = Kategori::findOrFail($id);
 
             if(is_null($kategori)) {
-                return response()->json(['message' => 'Kategori tidak ditemukan'], 404);
+                return new ApiResource(null, false, 'Kategori tidak ditemukan', 404);
             }
 
              $validator = Validator::make($request->all(), [
-                'nama_kategori' => 'required|string|max:255',
+                'nama_kategori' => 'nullable|string|max:255',
+                'kode_kategori' => 'nullable|string|max:50',
+                'deskripsi' => 'nullable|string',
             ]);
 
             if ($validator->fails()) {
-                return response()->json(['error' => $validator->errors()], 422);
+                return new ApiResource(null, false, 'Validation failed', 422);
             }
 
-            $kategori->update($request->all());
+            $kategori->update([
+                'nama_kategori' => $request->nama_kategori ?? $kategori->nama_kategori,
+                'kode_kategori' => $request->kode_kategori ?? $kategori->kode_kategori,
+                'deskripsi' => $request->deskripsi ?? $kategori->deskripsi,
+            ]);
             return new ApiResource($kategori, true, 'Kategori berhasil diperbarui');
         }
 
@@ -62,6 +72,6 @@ class KategoriController extends Controller
         {
             $kategori = Kategori::findOrFail($id);
             $kategori->delete();
-            return new ApiResource($kategori, true, 'Kategori berhasil dihapus');
+            return new ApiResource(null, true, 'Kategori berhasil dihapus');
         }
 }

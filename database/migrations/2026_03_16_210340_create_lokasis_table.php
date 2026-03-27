@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('kode_lokasi')->unique();
             $table->string('nama_lokasi');
+            $table->string('deskripsi')->nullable();
             $table->timestamps();
         });
     }

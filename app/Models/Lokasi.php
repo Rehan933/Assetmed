@@ -8,6 +8,7 @@ class Lokasi extends Model
 {
     protected $fillable = [
         'nama_lokasi',
+        'kode_lokasi',
     ];
 
     public function asets()

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('lokasis', function (Blueprint $table) {
             $table->id();
+            $table->string('kode_lokasi')->unique();
             $table->string('nama_lokasi');
             $table->timestamps();
         });

@@ -8,7 +8,8 @@ class penanggung_jawab extends Model
 {
     protected $fillable = [
         'id_user',
-        'id_aset',
+        'nama_penanggung_jawab',
+        'jabatan',
     ];
 
     public function user()
@@ -16,8 +17,4 @@ class penanggung_jawab extends Model
         return $this->belongsTo(User::class, 'id_user');
     }
 
-    public function aset()
-    {
-        return $this->belongsTo(Aset::class, 'id_aset');
-    }
 }

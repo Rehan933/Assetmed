@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('pemeliharaans', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreignId('id_aset')->constrained('asets')->onDelete('cascade');
             $table->date('tanggal_pemeliharaan');
             $table->string('jenis_pemeliharaan');

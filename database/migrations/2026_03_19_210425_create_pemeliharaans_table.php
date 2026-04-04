@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('id_aset')->constrained('asets')->onDelete('cascade');
             $table->date('tanggal_pemeliharaan');
-            $table->enum('jenis_pemeliharaan', ['preventif', 'correctif'])->default('preventif');
             $table->string('deskripsi')->nullable();
             $table->bigInteger('biaya_pemeliharaan');
             $table->timestamps();

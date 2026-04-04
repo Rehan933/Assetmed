@@ -9,7 +9,6 @@ class Pemeliharaan extends Model
     protected $fillable = [
         'id_aset',
         'tanggal_pemeliharaan',
-        'jenis_pemeliharaan',
         'deskripsi',
         'biaya_pemeliharaan',
     ];

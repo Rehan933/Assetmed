@@ -6,15 +6,11 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 
-// tambahkan ini
-use App\Models\Penanggung_jawab;
-use App\Models\Permintaan_perbaikan;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, HasApiTokens;
+    use HasFactory, Notifiable;
 
     protected $fillable = [
         'name',
@@ -23,10 +19,6 @@ class User extends Authenticatable
         'role',
     ];
 
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
 
     public function penanggungJawab()
     {

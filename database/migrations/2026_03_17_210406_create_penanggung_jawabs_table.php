@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('penanggung_jawabs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->string('nama_penanggung_jawab');
+            $table->string('nama');
             $table->string('nomor_telepon');
             $table->timestamps();
         });
